@@ -34,7 +34,7 @@
     "header_dir": "Arch",
     "targets": [
         {"lang": "nanobind", "name": "arch", "wheel": true, "wheel_dir": "../dist/wheels"},
-        {"lang": "markdown", "name": "arch"}
+        {"lang": "wasm", "name": "arch"}
     ],
 
     "classes": [
