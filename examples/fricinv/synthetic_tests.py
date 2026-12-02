@@ -34,6 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 L, W, H = 14000.0, 9000.0, 380.0           # along strike, down dip, mesh size (m)
 STRIKE, DIP, TOP = 0.0, 60.0, -800.0
 AMP, FLEX = 120.0, 400.0                   # corrugation and flexure amplitudes (m)
+WAVE = 6000.0                              # corrugation wavelength along strike (m)
 STRESS = dict(H=-85e6, h=-10e6, v=-130e6, theta=30.0)   # oblique: shear/normal >= 0.21 in both components everywhere
 
 
@@ -54,7 +55,7 @@ def frame():
 
 def surface_point(u, v):
     us, ud, n0 = frame()
-    w = AMP * np.sin(2 * np.pi * u / 6000.0) * (0.6 + 0.4 * v / W) \
+    w = AMP * np.sin(2 * np.pi * u / WAVE) * (0.6 + 0.4 * v / W) \
         + FLEX * np.tanh((u - 3500.0) / 900.0)                      # corrugation + flexure
     return np.array([0.0, 0.0, TOP]) + u[:, None] * us + v[:, None] * ud + w[:, None] * n0
 

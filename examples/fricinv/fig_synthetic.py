@@ -72,7 +72,7 @@ def panel(fig, spec, P, tri, val, norm, title, cmap=CMAP):
     levels = shifted(nice_levels(norm))
     bnorm = mpl.colors.BoundaryNorm(levels, plt.get_cmap(cmap).N, extend="both")
     fc = plt.get_cmap(cmap)(bnorm(zr[Tr.triangles].mean(axis=1)))
-    ax.add_collection3d(Poly3DCollection(Pr[Tr.triangles], facecolors=fc, edgecolors="none"))
+    ax.add_collection3d(Poly3DCollection(Pr[Tr.triangles], facecolors=fc, edgecolors="none", rasterized=True))
     # iso-lines, computed in (u, v) and mapped onto the surface
     tmp = plt.figure(); cs = tmp.add_subplot().tricontour(Tr, zr, levels=levels[1:-1]); plt.close(tmp)
     segs = []
@@ -115,7 +115,9 @@ def main():
     set_geometry(d["uv"], tri)
 
     def save(fig, k):
-        fig.savefig(os.path.join(a.out, f"fig_synth_{k}.pdf"), bbox_inches="tight")
+        # filled surfaces are rasterized (dpi below); axes, labels, colour bars, iso-lines
+        # and outlines stay vector
+        fig.savefig(os.path.join(a.out, f"fig_synth_{k}.pdf"), bbox_inches="tight", dpi=300)
         plt.close(fig)
 
     def mnorm(*arrs):
@@ -136,7 +138,7 @@ def main():
     base = np.array(mpl.colors.to_rgb("#B9C3D0"))
     fig = plt.figure(figsize=(5.2, 3.6))
     ax = fig.add_subplot(projection="3d")
-    ax.add_collection3d(Poly3DCollection(F, facecolors=np.clip(base[None] * shade[:, None], 0, 1), edgecolors="none"))
+    ax.add_collection3d(Poly3DCollection(F, facecolors=np.clip(base[None] * shade[:, None], 0, 1), edgecolors="none", rasterized=True))
     ax.add_collection3d(Line3DCollection(_GEOM["outline"], colors="#222222", linewidths=0.7), autolim=False)
     lo, hi = _GEOM["lo"], _GEOM["hi"]
     ax.set_xlim(lo[0], hi[0]); ax.set_ylim(lo[1], hi[1]); ax.set_zlim(lo[2], hi[2]); ax.set_box_aspect(hi - lo)

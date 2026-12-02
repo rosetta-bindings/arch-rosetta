@@ -9,3 +9,5 @@ generator
 .cache/
 __pycache__
 examples/*.pdf
+examples/WallaceBott/results/*
+*.log
